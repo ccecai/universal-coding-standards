@@ -10,7 +10,7 @@ applicable project rules taking precedence.
 ## What it covers
 
 - Focused changes, source ownership, module boundaries, and platform differences.
-- Shared state, concurrency, input checks, resource lifetime, and critical actions.
+- Shared state, concurrency, input checks, resource lifetime, and critical actions; shared peripherals such as the Flash controller accessed only under the common lock, without relying on state left by other users.
 - Initialization, validation gates, naming, constants, logging, and documentation.
 - Compiler warnings, builds, final linkage checks, validation evidence, and commits.
 - C/C++ headers, declarations, function complexity, macros, control flow, and data safety.

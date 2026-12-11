@@ -74,12 +74,19 @@ questions about standards, and editing this skill do not authorize code edits.
    replacement needs; put numeric, enablement, and behavioral differences in
    parameters, configuration, and implementations respectively. Contain failures
    and define error propagation. Assess affected sibling product variants.
+   When third-party or component code accesses shared hardware directly, adapt
+   it at the integration layer (hooks or wrappers) instead of editing the vendor
+   copy.
 
 3. **State and concurrency.** Give state an owner and variables one purpose.
    Initialize before reading, avoid shadowing, and restrict visibility. Prefer
    a clear single writer; define synchronization and consistency for threaded,
    interrupt, and reentrant access. Use `const` where appropriate and avoid
-   unnecessary casts.
+   unnecessary casts. Access shared on-chip peripherals and buses (for example
+   the Flash controller) only through the project's common serialization
+   interface; do not assume another user leaves the peripheral in the state you
+   need (for example unlocked or enabled), and re-establish required state inside
+   the lock.
 
 4. **Critical operations and resources.** Enforce required preconditions at the
    execution boundary for power control, deletion, and persistent writes. Make
